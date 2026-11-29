@@ -96,7 +96,7 @@ Matrix rotateClockwise(const Matrix& a) {
 
 ```cpp
 void transposeFlat(std::vector<int>& data, std::size_t& rows, std::size_t& cols) {
-    std::vector<bool> visited(data.size(), false);
+    std::vector<std::uint8_t> visited(n, 0);
     for (std::size_t start = 0; start < data.size(); ++start) {
         if (visited[start]) continue;
 
@@ -105,7 +105,7 @@ void transposeFlat(std::vector<int>& data, std::size_t& rows, std::size_t& cols)
         do {
             const std::size_t next = (pos % cols) * rows + pos / cols;
             std::swap(value, data[next]);
-            visited[pos] = true;
+            visited[pos] = 1;
             pos = next;
         } while (pos != start);
     }
